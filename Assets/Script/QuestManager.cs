@@ -7,10 +7,12 @@ public class QuestManager : MonoBehaviour
     private Quest currentQuest;
 
     private SimpleIeInventory inventory;
+    private AchievementManager achievementManager;
 
     private void Awake()
     {
         inventory = FindFirstObjectByType<SimpleIeInventory>();
+        achievementManager = FindFirstObjectByType<AchievementManager>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -115,7 +117,13 @@ public class QuestManager : MonoBehaviour
             return;
         }
 
+
         currentQuest.state = QuestState.Completed;
+
+        if (achievementManager != null)
+        {
+            achievementManager.QuestCompleted();
+        }
         Debug.Log(currentQuest.questName + "퀘스트 완료!");
         UpdateQuestText();
     }

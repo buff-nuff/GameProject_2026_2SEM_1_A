@@ -28,10 +28,13 @@ public class SimpleIeInventory : MonoBehaviour
     [SerializeField] private int selectedIndex = -1;
     //-1 : 선택없음 , 0 : 첫번째 슬롯, 1 : 두 번째 슬롯 -> 3
 
+    private AchievementManager achievementManager;
+
     private void Awake()
     {
         playerController = GetComponent<PlayerController>();
         playerPickup = GetComponent<PlayerPickup>();
+        achievementManager = FindFirstObjectByType<AchievementManager>();
 
         if (Camera.main != null)
         {
@@ -211,14 +214,25 @@ public class SimpleIeInventory : MonoBehaviour
         }
 
         playerHealth.Heal(healAmount);
+        if (achievementManager != null)
+        {
+            achievementManager.ItemUsed(item.itemName);
+        }
         RemoveItem(item.itemName, 1);
     }
 
     public void DropSelectedItem()
     {
         if (selectedIndex < 0 || selectedIndex >= items.Count) return;
-
         string itemName = items[selectedIndex].itemName;
+
+        if (RemoveItem(itemName, 1))
+        {
+            if (achievementManager != null)
+            {
+                achievementManager.ItemDropped();
+            }
+        }
         RemoveItem(itemName, 1);
     }
 
