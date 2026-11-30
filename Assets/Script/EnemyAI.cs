@@ -20,7 +20,10 @@ public class EnemyAI : MonoBehaviour
 
     bool isAttacking = false;
 
+    [SerializeField] private Animator animator;
+    private string currentMotion;
 
+    [SerializeField] private float hitDuration = 0.35f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,26 +36,44 @@ public class EnemyAI : MonoBehaviour
     {
         if (isAttacking) return;
 
-        if (playerHealth == null && playerHealth.IsDead()) return;
+        if (playerHealth == null && playerHealth.IsDead())
+        {
+            PlayMotion("Idle01");
+            return;
+        }
+
 
         Vector3 offset = OffsetToPlayer();
         float distance = offset.magnitude;
 
-        if (distance > dectectRange) return;
+        if (distance > dectectRange)
+        {
+            PlayMotion("Idle01");
+            return;
+        }
+
 
         if (distance > 0.01f) transform.rotation = Quaternion.LookRotation(offset);
 
         if (distance <= attackRange + 0.01f)
         {
+            PlayMotion("Run01");
+
+            Vector3 stopPoint = transform.position + offset.normalized * (distance - attackRange);
+            transform.position = Vector3.MoveTowards(transform.position, stopPoint, moveSpeed * Time.deltaTime);
+            
+        }
+        else
+        {
             StartCoroutine(Attack());
-            return;
+
         }
 
         transform.rotation = Quaternion.LookRotation(offset);
 
-        Vector3 stopPoint = transform.position + offset.normalized * (distance - attackRange);
 
-        transform.position = Vector3.MoveTowards(transform.position, stopPoint, moveSpeed * Time.deltaTime);
+        
+
     }
 
     private Vector3 OffsetToPlayer()
@@ -65,6 +86,9 @@ public class EnemyAI : MonoBehaviour
     private IEnumerator Attack()
     {
         isAttacking = true;
+
+        PlayMotion("Attack02", true);
+
         Debug.Log("적 공격 준비 ", this);
         yield return new WaitForSeconds(windUpTime);
 
@@ -79,8 +103,44 @@ public class EnemyAI : MonoBehaviour
         }
 
         yield return new WaitForSeconds(attackRecovery);
+        PlayMotion("Idle01", true);
         yield return new WaitForSeconds(attackCoolDown);
 
         isAttacking = false;
+    }
+
+    private bool PlayMotion(string motion, bool restart = false)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return false;
+
+        int state = Animator.StringToHash("Base Layer." + motion);
+        if (!animator.HasState(0, state)) return false;
+        if (currentMotion == motion && !restart) return true;
+
+        animator.CrossFadeInFixedTime(state, 0.1f, 0, 0f);
+        currentMotion = motion;
+        return true;
+    }
+
+    public void ReactToHit()
+    {
+        if (!PlayMotion("GetHit01", true)) return;
+
+        StopAllCoroutines();
+        StartCoroutine(HoldHitPose());
+    }
+
+    private IEnumerator HoldHitPose()
+    {
+        isAttacking = true;
+        yield return new WaitForSeconds(hitDuration);
+        isAttacking = false;
+    }
+
+    public bool StopforDeath()
+    {
+        StopAllCoroutines();
+        enabled = false;
+        return PlayMotion("Death01");
     }
 }

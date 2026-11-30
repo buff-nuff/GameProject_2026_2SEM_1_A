@@ -165,6 +165,8 @@ MonoBehaviour:
   windUpTime: 0
   attackRecovery: 0.4
   attackCoolDown: 1
+  animator: {fileID: 156956030}
+  hitDuration: 0.35
 --- !u!114 &35953554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,6 +183,7 @@ MonoBehaviour:
   currentHealth: 0
   dropItemPrefabs: {fileID: 8674394263581810360, guid: 7d5049f4f47d738458563fe29625ff5e, type: 3}
   dropOffset: {x: 0, y: 0.5, z: 0}
+  deathDuration: 1
 --- !u!136 &35953555
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -560,6 +563,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -6601043233671942095, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
   m_PrefabInstance: {fileID: 124261788}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &124261790 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+  m_PrefabInstance: {fileID: 124261788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &156956029
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -691,7 +699,7 @@ PrefabInstance:
     - target: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: bd1e9611c6063f94188731acdc783095, type: 2}
+      objectReference: {fileID: 9100000, guid: 9c3dfad9089188545a0ba8f9117add76, type: 2}
     - target: {fileID: 8994644247115177511, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -701,6 +709,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 3150474306388093854, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+--- !u!95 &156956030 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+  m_PrefabInstance: {fileID: 156956029}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &186689684
 GameObject:
   m_ObjectHideFlags: 0
@@ -742,6 +755,8 @@ MonoBehaviour:
   windUpTime: 0
   attackRecovery: 0.4
   attackCoolDown: 1
+  animator: {fileID: 1714974200}
+  hitDuration: 0.35
 --- !u!114 &186689686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,6 +773,7 @@ MonoBehaviour:
   currentHealth: 0
   dropItemPrefabs: {fileID: 8674394263581810360, guid: 7d5049f4f47d738458563fe29625ff5e, type: 3}
   dropOffset: {x: 0, y: 0.5, z: 0}
+  deathDuration: 1
 --- !u!136 &186689687
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5701,7 +5717,7 @@ PrefabInstance:
     - target: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: bd1e9611c6063f94188731acdc783095, type: 2}
+      objectReference: {fileID: 9100000, guid: 9c3dfad9089188545a0ba8f9117add76, type: 2}
     - target: {fileID: 8994644247115177511, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -5711,6 +5727,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 3150474306388093854, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+--- !u!95 &1714974200 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+  m_PrefabInstance: {fileID: 1714974199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1724284289
 GameObject:
   m_ObjectHideFlags: 0
@@ -6024,6 +6045,7 @@ MonoBehaviour:
   currentHealth: 0
   dropItemPrefabs: {fileID: 8674394263581810360, guid: 7d5049f4f47d738458563fe29625ff5e, type: 3}
   dropOffset: {x: 0, y: 0.5, z: 0}
+  deathDuration: 1
 --- !u!136 &1789616460
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6140,6 +6162,8 @@ MonoBehaviour:
   windUpTime: 0
   attackRecovery: 0.4
   attackCoolDown: 1
+  animator: {fileID: 124261790}
+  hitDuration: 0.35
 --- !u!4 &1790540578 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -6601043233671942095, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
@@ -7091,7 +7115,7 @@ PrefabInstance:
     - target: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: bd1e9611c6063f94188731acdc783095, type: 2}
+      objectReference: {fileID: 9100000, guid: 9c3dfad9089188545a0ba8f9117add76, type: 2}
     - target: {fileID: 8994644247115177511, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -7101,6 +7125,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 3150474306388093854, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+--- !u!95 &2004421393 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8914207829204841315, guid: 2944143dcae205a47a2dabb8709e9056, type: 3}
+  m_PrefabInstance: {fileID: 2004421392}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2078587098
 GameObject:
   m_ObjectHideFlags: 0
@@ -7226,6 +7255,8 @@ MonoBehaviour:
   windUpTime: 0
   attackRecovery: 0.4
   attackCoolDown: 1
+  animator: {fileID: 2004421393}
+  hitDuration: 0.35
 --- !u!114 &2089820535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7242,6 +7273,7 @@ MonoBehaviour:
   currentHealth: 0
   dropItemPrefabs: {fileID: 8674394263581810360, guid: 7d5049f4f47d738458563fe29625ff5e, type: 3}
   dropOffset: {x: 0, y: 0.5, z: 0}
+  deathDuration: 1
 --- !u!136 &2089820536
 CapsuleCollider:
   m_ObjectHideFlags: 0

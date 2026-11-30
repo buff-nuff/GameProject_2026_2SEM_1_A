@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemyHealth : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private Vector3 dropOffset = new Vector3(0f, 0.5f, 0f);
     private bool isDead;
 
+    [SerializeField] private float deathDuration = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,12 +27,24 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            Die();
+            StartCoroutine(Die());
+        }
+        else
+        {
+            EnemyAI enemyAI = GetComponent<EnemyAI>();
+            if (enemyAI != null) enemyAI.ReactToHit();
         }
     }
-    private void Die()
+    private IEnumerator Die()
     {
         isDead = true;
+
+        EnemyAI enemyAI = GetComponent<EnemyAI>();
+
+        if (enemyAI != null && enemyAI.StopforDeath())
+        {
+            yield return new WaitForSeconds(deathDuration);
+        }
 
         if (dropItemPrefabs != null)
         {
