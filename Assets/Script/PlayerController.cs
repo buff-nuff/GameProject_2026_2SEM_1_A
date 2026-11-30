@@ -7,7 +7,7 @@ public enum PlayerState
     Normal,
     Pickup,
     inventory,
-    Attack
+   Attack
 
 }
 
